@@ -31,5 +31,5 @@ export const GET = handler(async () => {
   if (!p?.cvFilePath) throw new AppError('Aucun CV enregistré.', 404);
   const buf = await readFile(p.cvFilePath);
   const ext = p.cvFilePath.endsWith('.pdf') ? 'pdf' : 'docx';
-  return new Response(buf, { headers: { 'Content-Type': ext === 'pdf' ? 'application/pdf' : 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'Content-Disposition': `attachment; filename="cv.${ext}"`, 'Cache-Control': 'private, no-store' } });
+  return new Response(new Uint8Array(buf), { headers: { 'Content-Type': ext === 'pdf' ? 'application/pdf' : 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'Content-Disposition': `attachment; filename="cv.${ext}"`, 'Cache-Control': 'private, no-store' } });
 });
