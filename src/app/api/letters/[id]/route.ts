@@ -16,6 +16,10 @@ export const GET = handler(async (req, { params }) => {
   if (!l) throw new AppError('Lettre introuvable.', 404);
   const format = new URL(req.url).searchParams.get('format') ?? 'pdf';
   const h = { 'Cache-Control': 'private, no-store' };
-  if (format === 'docx') return new Response(await letterToDocx(l.content), { headers: { ...h, 'Content-Type': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'Content-Disposition': 'attachment; filename="lettre.docx"' } });
-  return new Response(Buffer.from(await letterToPdf(l.content)), { headers: { ...h, 'Content-Type': 'application/pdf', 'Content-Disposition': 'attachment; filename="lettre.pdf"' } });
+  if (format === 'docx') {
+    const docx = new Uint8Array(await letterToDocx(l.content));
+    return new Response(docx, { headers: { ...h, 'Content-Type': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'Content-Disposition': 'attachment; filename="lettre.docx"' } });
+  }
+  const pdf = new Uint8Array(await letterToPdf(l.content));
+  return new Response(pdf, { headers: { ...h, 'Content-Type': 'application/pdf', 'Content-Disposition': 'attachment; filename="lettre.pdf"' } });
 });

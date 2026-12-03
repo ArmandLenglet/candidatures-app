@@ -1,8 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  output: 'standalone',
   poweredByHeader: false,
-  serverExternalPackages: ['pdf-parse'],
   experimental: { serverComponentsExternalPackages: ['pdf-parse'] },
   async headers() {
     return [{
